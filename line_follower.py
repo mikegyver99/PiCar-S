@@ -8,6 +8,7 @@
 * E-mail      : service@sunfounder.com
 * Website     : www.sunfounder.com
 * Update      : Dream    2016-09-21    New release
+* Update      : mikejgarcia@gmail.com 2017-08-27
 **********************************************************************
 '''
 
