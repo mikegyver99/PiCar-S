@@ -22,19 +22,20 @@ force_turning = 0    # 0 = random direction, 1 = force left, 2 = force right, 3 
 
 picar.setup()
 
-ua = Ultrasonic_Avoidance.Ultrasonic_Avoidance(20)
-fw = front_wheels.Front_Wheels(db='config')
-bw = back_wheels.Back_Wheels(db='config')
+ua = Ultrasonic_Avoidance.Ultrasonic_Avoidance(20) # pin number on board
+fw = front_wheels.Front_Wheels(db='config') # db file in current dir
+bw = back_wheels.Back_Wheels(db='config') # db file in current dir
 fw.turning_max = 45
 
-forward_speed = 40
-backward_speed = 40
+forward_speed = 20
+backward_speed = 30
 
 back_distance = 20
 turn_distance = 30
+turning_angle = 20
 
 timeout = 10
-last_angle = 90
+last_angle = 90 # default 90
 last_dir = 0
 def rand_dir():
 	global last_angle, last_dir
@@ -82,7 +83,7 @@ def start_avoidance():
 				fw.turn(rand_dir())
 				bw.forward()
 				bw.speed = forward_speed
-				time.sleep(1)
+				time.sleep(2)
 			else:
 				fw.turn_straight()
 				bw.forward()
@@ -101,7 +102,8 @@ def stop():
 	bw.stop()
 	fw.turn_straight()
 
-if __name__ == '__main__':
+# execute only if run as script
+if __name__ == '__main__': 
 	try:
 		start_avoidance()
 	except KeyboardInterrupt:
